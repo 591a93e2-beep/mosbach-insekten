@@ -2,23 +2,24 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>MOSBACH – INSEKTEN</title>
 <meta property="og:title" content="MOSBACH – INSEKTEN">
 <meta property="og:description" content="Jetzt auf Spotify anhören.">
-<meta property="og:image" content="cover.jpg">
+<meta property="og:image" content="https://591a93e2-beep.github.io/mosbach-insekten/cover.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#0e0e0e;color:#f4f4f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
-main{width:100%;max-width:440px;padding:32px 20px 24px;text-align:center;flex:1}
-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-h1{font-size:34px;line-height:1.05;margin:22px 0 4px;letter-spacing:.02em}
-.a{color:#b9b9b9;margin:0 0 26px;font-size:17px}
+main{width:100%;max-width:440px;padding:calc(24px + env(safe-area-inset-top)) 20px 24px;text-align:center;flex:1}
+body.cb main{padding-bottom:230px}
+img{width:min(100%,42vh);margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+h1{font-size:34px;line-height:1.05;margin:18px 0 4px;letter-spacing:.02em}
+.a{color:#b9b9b9;margin:0 0 20px;font-size:17px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;background:#1ed760;color:#000;font-weight:700;font-size:18px;text-decoration:none}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .btn svg{width:24px;height:24px}
-footer{font-size:13px;color:#8a8a8a;padding:16px;text-align:center}
+footer{font-size:13px;color:#8a8a8a;padding:16px 16px calc(16px + env(safe-area-inset-bottom));text-align:center}
 footer a{color:#8a8a8a}
 #cb{position:fixed;left:0;right:0;bottom:0;background:#fff;color:#111;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.4);display:none}
 #cb p{margin:0 auto 12px;max-width:560px;font-size:14px}
@@ -53,16 +54,18 @@ function load(){
  fbq('init',PIXEL);fbq('track','PageView');
 }
 const c=get();
-if(c==='yes')load();else if(c!=='no')cb.style.display='block';
-document.getElementById('yes').onclick=()=>{set('yes');cb.style.display='none';load()};
-document.getElementById('no').onclick=()=>{set('no');cb.style.display='none'};
-document.getElementById('ce').onclick=e=>{e.preventDefault();cb.style.display='block'};
+const show=v=>{cb.style.display=v?'block':'none';document.body.classList.toggle('cb',v)};
+if(c==='yes')load();else if(c!=='no')show(true);
+document.getElementById('yes').onclick=()=>{set('yes');show(false);load()};
+document.getElementById('no').onclick=()=>{set('no');show(false)};
+document.getElementById('ce').onclick=e=>{e.preventDefault();show(true)};
 const sp=document.getElementById('sp');
+if(/Android/i.test(navigator.userAgent)){const id='7JmKSAJHt5OI72OYY4Ligh',w='https://open.spotify.com/track/'+id;sp.href='intent://open.spotify.com/track/'+id+'#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url='+encodeURIComponent(w)+';end'}
 sp.onclick=e=>{
  if(!on||!window.fbq)return;
  e.preventDefault();
  fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
- setTimeout(()=>{location.href=sp.href},350);
+ setTimeout(()=>{location.href=sp.href},500);
 };
 }</script>
 </body>

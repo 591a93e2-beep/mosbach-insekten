@@ -33,7 +33,7 @@ footer a{color:#8a8a8a}
 </head>
 <body>
 <main>
-<div class="cv"><img src="cover.jpg" alt="Cover INSEKTEN von MOSBACH"><div class="nb" id="nb">Neu · seit dem 11.12.</div></div>
+<div class="cv"><img src="cover.jpg" alt="Cover INSEKTEN von MOSBACH"><div class="nb" id="nb">Released am 11.12.</div></div>
 <h1>INSEKTEN</h1>
 <p class="a">MOSBACH</p>
 <a class="btn" id="sp" href="https://open.spotify.com/track/7JmKSAJHt5OI72OYY4Ligh">
@@ -52,7 +52,7 @@ const tick=()=>{
  const t=Math.floor((Date.now()-REL)/1000);
  if(t<0)return;
  const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
- nb.textContent=d>=28?'Neue Single':'Neu · seit '+(d?d+(d===1?' Tag ':' Tagen '):'')+h+' Std '+m+' Min '+(s<10?'0':'')+s+' Sek';
+ nb.textContent=d>=28?'Neue Single':'Released vor '+(d?d+(d===1?' Tag ':' Tagen '):'')+h+' Std '+m+' Min '+(s<10?'0':'')+s+' Sek';
 };
 tick();setInterval(tick,1000);
 }</script>

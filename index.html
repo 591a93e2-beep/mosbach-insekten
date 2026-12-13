@@ -80,9 +80,12 @@ addEventListener('blur',()=>{left=true});
 addEventListener('pagehide',()=>{left=true});
 if(/Android/i.test(ua)){sp.href='intent://'+web.slice(8)+'#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url='+encodeURIComponent(web)+';end'}
 else if(/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua)){sp.href='spotify:track:'+web.split('/track/')[1]}
-sp.onclick=()=>{
- if(on&&window.fbq)fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
+const ios=/iPhone|iPad|iPod/.test(ua),wait=!/Android/i.test(ua)&&(!ios||/FBAN|FBAV/.test(ua))&&sp.href===web;
+sp.onclick=e=>{
+ const ok=on&&window.fbq;
+ if(ok)fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
  if(sp.href.indexOf('spotify:')===0){left=false;setTimeout(()=>{if(!left&&!document.hidden)location.href=web},2500)}
+ else if(ok&&wait){e.preventDefault();setTimeout(()=>{location.href=web},500)}
 };
 }</script>
 </body>

@@ -73,13 +73,16 @@ if(c==='yes')load();else if(c!=='no')show(true);
 document.getElementById('yes').onclick=()=>{set('yes');show(false);load()};
 document.getElementById('no').onclick=()=>{set('no');show(false)};
 document.getElementById('ce').onclick=e=>{e.preventDefault();show(true)};
-const sp=document.getElementById('sp');
-if(/Android/i.test(navigator.userAgent)){const id='7JmKSAJHt5OI72OYY4Ligh',w='https://open.spotify.com/track/'+id;sp.href='intent://open.spotify.com/track/'+id+'#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url='+encodeURIComponent(w)+';end'}
-sp.onclick=e=>{
- if(!on||!window.fbq)return;
- e.preventDefault();
- fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
- setTimeout(()=>{location.href=sp.href},500);
+const sp=document.getElementById('sp'),web=sp.href,ua=navigator.userAgent;
+let left=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
+addEventListener('blur',()=>{left=true});
+addEventListener('pagehide',()=>{left=true});
+if(/Android/i.test(ua)){sp.href='intent://'+web.slice(8)+'#Intent;scheme=https;package=com.spotify.music;S.browser_fallback_url='+encodeURIComponent(web)+';end'}
+else if(/iPhone|iPad|iPod/.test(ua)&&/Instagram/.test(ua)){sp.href='instagram://extbrowser/?url='+encodeURIComponent(web)}
+sp.onclick=()=>{
+ if(on&&window.fbq)fbq('track','ViewContent',{content_name:'INSEKTEN Spotify-Klick',content_type:'product'});
+ if(sp.href.indexOf('instagram:')===0){left=false;setTimeout(()=>{if(!left&&!document.hidden)location.href=web},2500)}
 };
 }</script>
 </body>
